@@ -1,0 +1,22 @@
+{
+    "DatabaseManager": {
+        "tests": 2,
+        "passed": 2
+    },
+    "PasswordEncryptor": {
+        "tests": 2,
+        "passed": 2
+    },
+    "Entities": {
+        "tests": 1,
+        "passed": 1
+    },
+    "AuthManager": {
+        "tests": 2,
+        "passed": 2
+    },
+    "LoanManager": {
+        "tests": 3,
+        "passed": 3
+    }
+}

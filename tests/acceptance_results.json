@@ -1,0 +1,50 @@
+[
+    {
+        "id": "AT-01",
+        "scenario": "Librarian signs in",
+        "steps": "Open the system, enter admin / admin123, press Login.",
+        "expected": "Main Menu is shown for the librarian.",
+        "actual": "Main Menu shown: \"Welcome, Main Librarian (Librarian)\".",
+        "status": "Pass"
+    },
+    {
+        "id": "AT-02",
+        "scenario": "Login with a wrong password is refused",
+        "steps": "Enter admin and a wrong password; press Login.",
+        "expected": "Error message; the login page stays open.",
+        "actual": "\"Invalid username or password.\" Login page still shown.",
+        "status": "Pass"
+    },
+    {
+        "id": "AT-03",
+        "scenario": "Member signs in with the Member ID",
+        "steps": "Enter Member ID 1; press Continue as Member.",
+        "expected": "Main Menu is shown for the member.",
+        "actual": "Main Menu shown: \"Welcome, Sara Ali (Member)\".",
+        "status": "Pass"
+    },
+    {
+        "id": "AT-04",
+        "scenario": "Member borrows an available book",
+        "steps": "Open Borrow; select Clean Code; press Borrow.",
+        "expected": "Success message with the due date; book becomes Borrowed.",
+        "actual": "Book borrowed successfully. Due date: 2027-01-09 Book status in database: Borrowed.",
+        "status": "Pass"
+    },
+    {
+        "id": "AT-05",
+        "scenario": "Borrowed book is no longer offered",
+        "steps": "Open the Borrow page again and look at the list of books.",
+        "expected": "Clean Code is not in the list of available books.",
+        "actual": "Clean Code is not listed among the available books.",
+        "status": "Pass"
+    },
+    {
+        "id": "AT-06",
+        "scenario": "Member cannot borrow more than 3 books",
+        "steps": "Borrow two more books (3 in total); try to borrow a 4th.",
+        "expected": "Error message; no fourth loan is saved.",
+        "actual": "Member already has 3 borrowed books. Loans in database: 3.",
+        "status": "Pass"
+    }
+]

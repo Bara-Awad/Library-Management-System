@@ -1,0 +1,101 @@
+[
+    {
+        "id": "TC-01",
+        "function": "Login",
+        "steps": "Open login page; enter librarian username and password; press Login.",
+        "data": "admin / admin123",
+        "expected": "Main Menu is displayed for the librarian.",
+        "actual": "Redirected to /menu; \"Welcome, Main Librarian (Librarian)\" shown.",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-02",
+        "function": "Login",
+        "steps": "Enter a wrong password; press Login.",
+        "data": "admin / wrong",
+        "expected": "Login refused with an error message.",
+        "actual": "Login page stays; message: \"Invalid username or password.\"",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-03",
+        "function": "Login",
+        "steps": "Enter a registered Member ID; press Continue as Member.",
+        "data": "Member ID = 1 (Sara Ali)",
+        "expected": "Main Menu is displayed for the member.",
+        "actual": "Member menu shown: \"Welcome, Sara Ali (Member)\".",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-04",
+        "function": "Login",
+        "steps": "Enter an unregistered Member ID; press Continue as Member.",
+        "data": "Member ID = 999",
+        "expected": "Error message; no session created.",
+        "actual": "Login page stays; message: \"Member not found.\"",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-05",
+        "function": "Login",
+        "steps": "Open the Borrow page without logging in.",
+        "data": "URL /borrow (no session)",
+        "expected": "User is redirected to the login page.",
+        "actual": "HTTP 302, redirected to /login.",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-06",
+        "function": "Login",
+        "steps": "Leave username and password empty; press Login.",
+        "data": "(empty) / (empty)",
+        "expected": "Login refused with an error message.",
+        "actual": "Login page stays; message: \"Invalid username or password.\"",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-07",
+        "function": "Borrow Book",
+        "steps": "Librarian enters Member ID, selects an available book; presses Borrow.",
+        "data": "Member ID = 1; Book #1",
+        "expected": "Loan saved with due date = today + 14 days; book becomes Borrowed.",
+        "actual": "\"Book borrowed successfully. Due date: 2027-01-09\" Book status = Borrowed.",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-08",
+        "function": "Borrow Book",
+        "steps": "Member (logged in by ID) selects an available book; presses Borrow.",
+        "data": "Member ID = 1 (self-service); Book #1",
+        "expected": "Loan recorded for the logged-in member.",
+        "actual": "\"Book borrowed successfully. Due date: 2027-01-09\" Loan member_id = 1.",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-09",
+        "function": "Borrow Book",
+        "steps": "Try to borrow a book that is already borrowed.",
+        "data": "Book #1 (Borrowed by member 1); borrower: member 2",
+        "expected": "Error message; no second loan is created.",
+        "actual": "\"This book is currently borrowed.\" Loans in database: 1.",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-10",
+        "function": "Borrow Book",
+        "steps": "Borrow a 4th book for a member who already holds 3 books.",
+        "data": "Member ID = 1 with 3 active loans; Book #4",
+        "expected": "Error message; loan limit is enforced.",
+        "actual": "\"Member already has 3 borrowed books.\" Loans in database: 3.",
+        "status": "Pass"
+    },
+    {
+        "id": "TC-11",
+        "function": "Borrow Book",
+        "steps": "Librarian enters a Member ID that is not registered and selects an available book.",
+        "data": "Member ID = 999; Book #1",
+        "expected": "Error message; no loan is created.",
+        "actual": "\"Member not found.\" Loans in database: 0.",
+        "status": "Pass"
+    }
+]
